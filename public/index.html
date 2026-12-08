@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Theatre Ticket Booking</title>
+  <title>Theatre Ticket Booking — Dashboard</title>
   <meta name="description" content="Manage theatre ticket bookings, update or cancel reservations, and generate booking reports by date, movie, or customer.">
   <meta property="og:title" content="Theatre Ticket Booking">
   <meta property="og:description" content="Manage theatre ticket bookings, update or cancel reservations, and generate booking reports by date, movie, or customer.">
@@ -11,91 +11,69 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<nav class="navbar navbar-dark bg-dark">
-  <div class="container"><span class="navbar-brand mb-0 h1">🎭 Theatre Ticket Booking</span></div>
+<nav class="navbar navbar-expand navbar-dark bg-dark">
+  <div class="container">
+    <a class="navbar-brand mb-0 h1" href="index.html">🎭 Theatre Ticket Booking</a>
+    <ul class="navbar-nav ms-auto gap-2">
+      <li class="nav-item"><a class="nav-link active" aria-current="page" href="index.html">Dashboard</a></li>
+      <li class="nav-item"><a class="nav-link" href="booking-form.html">Add Booking</a></li>
+      <li class="nav-item"><a class="nav-link" href="bookings.html">Bookings</a></li>
+      <li class="nav-item"><a class="nav-link" href="reports.html">Reports</a></li>
+    </ul>
+  </div>
 </nav>
 <main class="container py-4">
   <div id="message" class="alert d-none" role="alert"></div>
-  <section class="card shadow-sm mb-4">
-    <div class="card-header fw-bold">Add / Edit Booking</div>
-    <div class="card-body">
-      <form id="bookingForm" class="row g-3">
-        <input type="hidden" id="bookingId">
-        <div class="col-md-6"><label class="form-label" for="customerName">Customer name</label><input class="form-control" id="customerName" maxlength="100" pattern="[A-Za-z\s]+" title="Customer name must contain only letters and spaces" placeholder="Letters and spaces only" required></div>
-        <div class="col-md-6">
-          <label class="form-label" for="movieName">Movie name</label>
-          <select class="form-select" id="movieName" required>
-            <option value="" selected disabled>Select movie</option>
-            <option value="Inception">Inception</option>
-            <option value="Interstellar">Interstellar</option>
-            <option value="The Dark Knight">The Dark Knight</option>
-            <option value="Dune">Dune</option>
-            <option value="Oppenheimer">Oppenheimer</option>
-            <option value="Avatar">Avatar</option>
-            <option value="Avengers Endgame">Avengers Endgame</option>
-          </select>
+
+  <section id="dashboardStats" class="row g-3 mb-4">
+    <div class="col-md-3 col-sm-6">
+      <div class="card shadow-sm h-100">
+        <div class="card-body">
+          <div class="text-muted small">Total Bookings</div>
+          <div class="fs-3 fw-bold" id="statTotalBookings">0</div>
         </div>
-        <div class="col-md-4"><label class="form-label" for="showDate">Show date</label><input type="date" class="form-control" id="showDate" required></div>
-        <div class="col-md-4">
-          <label class="form-label" for="showTime">Show time (IST)</label>
-          <select class="form-select" id="showTime" required>
-            <option value="" selected disabled>Select IST time</option>
-            <option value="09:30 AM IST">09:30 AM IST (Morning)</option>
-            <option value="12:30 PM IST">12:30 PM IST (Matinee)</option>
-            <option value="03:30 PM IST">03:30 PM IST (Afternoon)</option>
-            <option value="06:30 PM IST">06:30 PM IST (Evening)</option>
-            <option value="09:30 PM IST">09:30 PM IST (Night)</option>
-          </select>
+      </div>
+    </div>
+    <div class="col-md-3 col-sm-6">
+      <div class="card shadow-sm h-100">
+        <div class="card-body">
+          <div class="text-muted small">Total Seats Booked</div>
+          <div class="fs-3 fw-bold" id="statTotalSeats">0</div>
         </div>
-        <div class="col-md-4"><label class="form-label" for="seatsBooked">Seats booked</label><input type="number" min="1" class="form-control" id="seatsBooked" required></div>
-        <div class="col-md-4">
-          <label class="form-label" for="unitPrice">Ticket price per seat</label>
-          <select class="form-select" id="unitPrice" required>
-            <option value="" selected disabled>Select price</option>
-            <option value="150">150</option>
-            <option value="200">200</option>
-            <option value="250">250</option>
-            <option value="300">300</option>
-            <option value="350">350</option>
-            <option value="400">400</option>
-            <option value="450">450</option>
-            <option value="500">500</option>
-          </select>
+      </div>
+    </div>
+    <div class="col-md-3 col-sm-6">
+      <div class="card shadow-sm h-100">
+        <div class="card-body">
+          <div class="text-muted small">Total Revenue (INR)</div>
+          <div class="fs-3 fw-bold" id="statTotalRevenue">0.00</div>
         </div>
-        <div class="col-md-4"><label class="form-label" for="totalAmount">Total amount</label><input class="form-control" id="totalAmount" readonly></div>
-        <div class="col-12">
-          <button class="btn btn-primary" type="submit">Save booking</button>
-          <button class="btn btn-outline-secondary" type="button" id="resetBtn">Clear</button>
+      </div>
+    </div>
+    <div class="col-md-3 col-sm-6">
+      <div class="card shadow-sm h-100">
+        <div class="card-body">
+          <div class="text-muted small">Movies Booked</div>
+          <div class="fs-3 fw-bold" id="statTotalMovies">0</div>
         </div>
-      </form>
+      </div>
     </div>
   </section>
 
   <section class="card shadow-sm mb-4">
-    <div class="card-header fw-bold">Booking Reports</div>
-    <div class="card-body row g-2">
-      <div class="col-md-3"><label class="form-label" for="reportDate">Show date</label><input type="date" id="reportDate" class="form-control"></div>
-      <div class="col-md-3">
-        <label class="form-label" for="reportMovie">Movie name</label>
-        <select id="reportMovie" class="form-select">
-          <option value="" selected>Select movie</option>
-          <option value="Inception">Inception</option>
-          <option value="Interstellar">Interstellar</option>
-          <option value="The Dark Knight">The Dark Knight</option>
-          <option value="Dune">Dune</option>
-          <option value="Oppenheimer">Oppenheimer</option>
-          <option value="Avatar">Avatar</option>
-          <option value="Avengers Endgame">Avengers Endgame</option>
-        </select>
-      </div>
-      <div class="col-md-3"><label class="form-label" for="reportCustomer">Customer name</label><input id="reportCustomer" class="form-control" placeholder="Customer name"></div>
-      <div class="col-md-3 d-flex align-items-end gap-2"><button class="btn btn-outline-primary" id="filterDate">By date</button><button class="btn btn-outline-primary" id="filterMovie">By movie</button></div>
-      <div class="col-12"><button class="btn btn-outline-primary" id="filterCustomer">By customer</button> <button class="btn btn-outline-dark" id="showAll">Show all</button></div>
+    <div class="card-header fw-bold">Quick Actions</div>
+    <div class="card-body d-flex flex-wrap gap-2">
+      <a class="btn btn-primary" href="booking-form.html">+ Add New Booking</a>
+      <a class="btn btn-outline-dark" href="bookings.html">Manage All Bookings</a>
+      <a class="btn btn-outline-primary" href="reports.html">Open Booking Reports</a>
     </div>
   </section>
 
   <section class="card shadow-sm">
-    <div class="card-header d-flex justify-content-between align-items-center"><span class="fw-bold">Bookings</span><button class="btn btn-sm btn-dark" id="refreshBtn">Refresh</button></div>
+    <div class="card-header d-flex justify-content-between align-items-center">
+      <span class="fw-bold">Recent Bookings</span>
+      <button class="btn btn-sm btn-dark" id="refreshBtn">Refresh</button>
+    </div>
     <div class="table-responsive">
       <table class="table table-striped table-hover mb-0">
         <thead class="table-light"><tr><th>ID</th><th>Customer</th><th>Movie</th><th>Date</th><th>Time</th><th>Seats</th><th>Total</th><th>Actions</th></tr></thead>

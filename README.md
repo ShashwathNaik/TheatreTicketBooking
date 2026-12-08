@@ -6,20 +6,33 @@ This application enables theatre staff or users to create, view, edit, and cance
 
 ---
 
-## 📸 Screenshot
+## 📸 Screenshots
 
-### Theatre Ticket Booking Dashboard
+### 1. Dashboard (`index.html`)
 
-![Theatre Ticket Booking Dashboard](src/assets/images/theatre_booking_readme_1796720222688.jpg)
+![Theatre Ticket Booking Dashboard](src/assets/images/dashboard_page_clean_1796721618975.jpg)
+
+### 2. Add / Edit Booking (`booking-form.html`)
+
+![Add / Edit Booking Page](src/assets/images/add_booking_page_1796721591325.jpg)
+
+### 3. All Bookings (`bookings.html`)
+
+![Bookings Page](src/assets/images/bookings_page_1796721591879.jpg)
+
+### 4. Booking Reports (`reports.html`)
+
+![Booking Reports Page](src/assets/images/reports_page_clean_1796721619360.jpg)
 
 ---
 
 ## ✨ Features
 
-- **Add New Bookings**: Create ticket bookings with validated customer details, selectable movies, Indian Standard Time (IST) showtimes, seat counts, and selectable ticket prices.
-- **Edit & Load Bookings**: Load any existing booking back into the form to update details and recalculate totals.
-- **Cancel Bookings**: Delete bookings directly from the bookings table with confirmation.
-- **View All Bookings**: Live table displaying Booking ID, Customer Name, Movie Name, Show Date, Show Time (IST), Seats, Total Amount, and Actions.
+- **Dedicated Multi-Page Navigation**: Separate views for **Dashboard**, **Add Booking**, **Bookings**, and **Reports** connected by a shared navigation bar.
+- **Dashboard Overview**: Real-time summary cards for Total Bookings, Total Seats Booked, Total Revenue (INR), and Movies Booked, plus quick action shortcuts and recent bookings.
+- **Add & Edit Bookings**: Create new bookings or click **Edit** on any booking to load it into the form with validated customer details, selectable movies, Indian Standard Time (IST) showtimes, seat counts, and selectable ticket prices (150–500).
+- **Cancel Bookings**: Two-click inline confirmation (`Cancel` → `Confirm?`) to safely delete bookings inside any browser or iframe.
+- **Pre-Seeded Sample Data**: Starts with 5 sample bookings across multiple movies, dates, and IST showtimes.
 - **Automatic Total Calculation**: Automatically computes `Total Amount = Seats Booked × Ticket Price per Seat` in real time and verifies it server-side.
 - **Booking Reports & Filtering**:
   - Filter bookings by **Show Date** (`YYYY-MM-DD`)
@@ -37,7 +50,7 @@ This application enables theatre staff or users to create, view, edit, and cance
 | **Runtime** | Node.js (v22+) |
 | **Backend** | Express, TypeScript, `tsx` |
 | **Frontend** | HTML5, CSS3, Bootstrap 5.3, Vanilla JavaScript |
-| **Data Store** | In-memory `Map` storage (ready for Cloud SQL / external DB integration) |
+| **Data Store** | In-memory `Map` storage with pre-seeded sample bookings |
 
 ---
 
@@ -49,17 +62,23 @@ This application enables theatre staff or users to create, view, edit, and cance
 │   ├── css/
 │   │   └── style.css          # Custom Bootstrap overrides and table styles
 │   ├── js/
-│   │   └── app.js             # Frontend form handling, API calls, and report filters
-│   └── index.html             # Single-page Bootstrap 5 user interface
+│   │   └── app.js             # Multi-page form handling, dashboard stats, API calls, and filters
+│   ├── booking-form.html      # Add / Edit Booking page
+│   ├── bookings.html          # All Bookings management page
+│   ├── index.html             # Dashboard page (KPI cards, quick actions, recent bookings)
+│   └── reports.html           # Booking Reports & filtering page
 ├── src/
 │   └── assets/
 │       └── images/
-│           └── theatre_booking_readme_1796720222688.jpg
+│           ├── dashboard_page_clean_1796721618975.jpg
+│           ├── add_booking_page_1796721591325.jpg
+│           ├── bookings_page_1796721591879.jpg
+│           └── reports_page_clean_1796721619360.jpg
 ├── .env.example               # Environment variable template (PORT, optional DB vars)
 ├── metadata.json              # Application metadata
 ├── package.json               # Scripts and dependencies
 ├── README.md                  # Project documentation
-├── server.ts                  # Express server, validation logic, and REST API routes
+├── server.ts                  # Express server, validation logic, sample data, and REST API routes
 └── tsconfig.json              # TypeScript compiler configuration
 ```
 

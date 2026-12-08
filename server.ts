@@ -147,8 +147,63 @@ const app = express();
 const PORT = Number(process.env.PORT) || 3000;
 
 // In-memory store replacing MySQL/JPA persistence
-const bookings = new Map<number, TheatreBooking>();
-let nextBookingId = 1;
+const initialBookings: TheatreBooking[] = [
+  {
+    bookingId: 1,
+    customerName: "Rahul",
+    movieName: "Avatar",
+    showDate: "2026-12-10",
+    showTime: "09:30 AM IST",
+    seatsBooked: 2,
+    unitPrice: 150,
+    totalAmount: 300,
+  },
+  {
+    bookingId: 2,
+    customerName: "Priya",
+    movieName: "Interstellar",
+    showDate: "2026-12-11",
+    showTime: "06:30 PM IST",
+    seatsBooked: 3,
+    unitPrice: 250,
+    totalAmount: 750,
+  },
+  {
+    bookingId: 3,
+    customerName: "Arjun",
+    movieName: "Dune",
+    showDate: "2026-12-12",
+    showTime: "09:30 PM IST",
+    seatsBooked: 4,
+    unitPrice: 400,
+    totalAmount: 1600,
+  },
+  {
+    bookingId: 4,
+    customerName: "Sneha",
+    movieName: "Inception",
+    showDate: "2026-12-10",
+    showTime: "12:30 PM IST",
+    seatsBooked: 2,
+    unitPrice: 300,
+    totalAmount: 600,
+  },
+  {
+    bookingId: 5,
+    customerName: "Kiran",
+    movieName: "Oppenheimer",
+    showDate: "2026-12-13",
+    showTime: "03:30 PM IST",
+    seatsBooked: 5,
+    unitPrice: 500,
+    totalAmount: 2500,
+  },
+];
+
+const bookings = new Map<number, TheatreBooking>(
+  initialBookings.map((booking) => [booking.bookingId, booking])
+);
+let nextBookingId = initialBookings.length + 1;
 
 app.use((req: Request, res: Response, next: NextFunction) => {
   res.setHeader("Access-Control-Allow-Origin", "*");
