@@ -147,7 +147,9 @@ if ($("bookingForm")) {
       });
       showMessage(id ? "Booking updated successfully." : "Booking created successfully.");
       resetForm();
-      await loadBookings();
+      if ($("bookingRows") || $("dashboardStats")) {
+        await loadBookings();
+      }
     } catch (error) { showMessage(error.message, "danger"); }
   });
 

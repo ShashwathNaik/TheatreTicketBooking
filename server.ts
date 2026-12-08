@@ -342,7 +342,13 @@ router.delete("/:id", (req: Request, res: Response) => {
 app.use("/api/v1/theatre-bookings", router);
 
 const publicDir = path.resolve(process.cwd(), "public");
-app.use(express.static(publicDir));
+app.use(
+  express.static(publicDir, {
+    setHeaders: (res) => {
+      res.setHeader("Cache-Control", "no-cache");
+    },
+  })
+);
 
 app.listen(PORT, "0.0.0.0", () => {
   console.log(`Theatre Ticket Booking server running on http://0.0.0.0:${PORT}`);
