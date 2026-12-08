@@ -25,7 +25,7 @@ function updateTotal() {
   $("totalAmount").value = seats > 0 && price > 0 ? (seats * price).toFixed(2) : "";
 }
 $("seatsBooked").addEventListener("input", updateTotal);
-$("unitPrice").addEventListener("input", updateTotal);
+$("unitPrice").addEventListener("change", updateTotal);
 
 function escapeHtml(value) {
   return String(value ?? "").replace(/[&<>"']/g, ch => ({
@@ -57,6 +57,9 @@ async function loadBookings(url = API) {
 function resetForm() {
   $("bookingForm").reset();
   $("bookingId").value = "";
+  $("movieName").value = "";
+  $("showTime").value = "";
+  $("unitPrice").value = "";
   $("totalAmount").value = "";
 }
 $("bookingForm").addEventListener("submit", async event => {
@@ -71,8 +74,20 @@ $("bookingForm").addEventListener("submit", async event => {
     seatsBooked: Number($("seatsBooked").value),
     unitPrice: Number($("unitPrice").value)
   };
-  if (payload.seatsBooked <= 0 || payload.unitPrice <= 0) {
-    showMessage("Seats and ticket price must be greater than zero.", "danger"); return;
+  if (!/^[A-Za-z\s]+$/.test(payload.customerName)) {
+    showMessage("Customer name must contain only letters and spaces.", "danger"); return;
+  }
+  if (!payload.movieName) {
+    showMessage("Please select a movie from the list.", "danger"); return;
+  }
+  if (!payload.showTime) {
+    showMessage("Please select a show time from the list.", "danger"); return;
+  }
+  if (payload.seatsBooked <= 0) {
+    showMessage("Seats booked must be greater than zero.", "danger"); return;
+  }
+  if (![150, 200, 250, 300, 350, 400, 450, 500].includes(payload.unitPrice)) {
+    showMessage("Please select a ticket price from the list.", "danger"); return;
   }
   try {
     await request(id ? `${API}/${id}` : API, {

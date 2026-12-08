@@ -1,207 +1,202 @@
 # 🎭 Theatre Ticket Booking Management System
 
-A full-stack Theatre Ticket Booking Management System developed using Java 17, Spring Boot, Spring Data JPA, MySQL, HTML5, Bootstrap 5 and JavaScript.
+A full-stack **Theatre Ticket Booking Management System** built with **Node.js**, **Express**, **TypeScript**, **HTML5**, **CSS3**, **Bootstrap 5**, and **Vanilla JavaScript**.
 
-This application helps manage theatre ticket bookings efficiently. Users can add, view, edit and cancel bookings. It also provides booking reports based on show date, movie name and customer name.
+This application enables theatre staff or users to create, view, edit, and cancel ticket bookings, automatically calculate total ticket prices, validate inputs on both the client and server, and generate filtered booking reports by show date, movie name, or customer name.
+
+---
+
+## 📸 Screenshot
+
+### Theatre Ticket Booking Dashboard
+
+![Theatre Ticket Booking Dashboard](src/assets/images/theatre_booking_readme_1796720222688.jpg)
+
+---
 
 ## ✨ Features
 
-- Add new theatre ticket bookings.
-- View all booking records.
-- Edit existing booking details.
-- Cancel bookings.
-- Search bookings by booking ID.
-- Generate reports by show date.
-- Generate reports by movie name.
-- Generate reports by customer name.
-- Display all bookings.
-- Automatically calculate the total ticket amount.
-- Store booking details in a MySQL database.
-- User-friendly and responsive interface.
+- **Add New Bookings**: Create ticket bookings with validated customer details, selectable movies, Indian Standard Time (IST) showtimes, seat counts, and selectable ticket prices.
+- **Edit & Load Bookings**: Load any existing booking back into the form to update details and recalculate totals.
+- **Cancel Bookings**: Delete bookings directly from the bookings table with confirmation.
+- **View All Bookings**: Live table displaying Booking ID, Customer Name, Movie Name, Show Date, Show Time (IST), Seats, Total Amount, and Actions.
+- **Automatic Total Calculation**: Automatically computes `Total Amount = Seats Booked × Ticket Price per Seat` in real time and verifies it server-side.
+- **Booking Reports & Filtering**:
+  - Filter bookings by **Show Date** (`YYYY-MM-DD`)
+  - Filter bookings by **Movie Name** (dropdown list, case-insensitive)
+  - Filter bookings by **Customer Name** (case-insensitive)
+  - Reset to **Show All** or **Refresh** records at any time
+- **Client & Server Validation**: Enforces strict field validation on both the browser form and Express REST API with descriptive error alerts.
+
+---
 
 ## 🛠️ Technologies Used
 
-**Backend**
+| Layer | Technology |
+| --- | --- |
+| **Runtime** | Node.js (v22+) |
+| **Backend** | Express, TypeScript, `tsx` |
+| **Frontend** | HTML5, CSS3, Bootstrap 5.3, Vanilla JavaScript |
+| **Data Store** | In-memory `Map` storage (ready for Cloud SQL / external DB integration) |
 
-- Java 17
-- Spring Boot
-- Spring Data JPA
-- Hibernate
-- Maven
+---
 
-**Frontend**
+## 📁 Project Structure
 
-- HTML5
-- CSS3
-- Bootstrap 5
-- JavaScript
-
-**Database**
-
-- MySQL
-
-**Tools**
-
-- Spring Tool Suite (STS)
-- Visual Studio Code
-- MySQL Workbench
-- Postman
-- Git and GitHub
-
-## 📋 Booking Details
-
-The system maintains the following information:
-
-| Field         | Description          |
-| ------------- | -------------------- |
-| Booking ID    | Unique booking ID    |
-| Customer Name | Name of the customer |
-| Movie Name    | Name of the movie    |
-| Show Date     | Date of the show     |
-| Show Time     | Time of the show     |
-| Seats Booked  | Number of seats      |
-| Ticket Price  | Price per seat       |
-| Total Amount  | Total booking amount |
-
-## ✅ Validation Rules
-
-- Customer name is required.
-- Movie name is required.
-- Show date is mandatory.
-- Show time must be in HH\:mm format.
-- Number of seats must be at least 1.
-- Ticket price must be greater than zero.
-- Total amount is calculated automatically.
-- Invalid booking details are handled with appropriate error responses.
-
-**Total Amount = Number of Seats × Ticket Price per Seat**
-
-## 🗄️ Database Setup
-
-1. Install MySQL Server.
-2. Open MySQL Workbench.
-3. Create a database using the following command:
-
-```sql
-CREATE DATABASE theatre_booking_db;
+```text
+.
+├── public/
+│   ├── css/
+│   │   └── style.css          # Custom Bootstrap overrides and table styles
+│   ├── js/
+│   │   └── app.js             # Frontend form handling, API calls, and report filters
+│   └── index.html             # Single-page Bootstrap 5 user interface
+├── src/
+│   └── assets/
+│       └── images/
+│           └── theatre_booking_readme_1796720222688.jpg
+├── .env.example               # Environment variable template (PORT, optional DB vars)
+├── metadata.json              # Application metadata
+├── package.json               # Scripts and dependencies
+├── README.md                  # Project documentation
+├── server.ts                  # Express server, validation logic, and REST API routes
+└── tsconfig.json              # TypeScript compiler configuration
 ```
 
-4. Open `application.properties` in the project.
-5. Configure the database connection:
+---
 
-```properties
-spring.datasource.url=jdbc:mysql://localhost:3306/theatre_booking_db
-spring.datasource.username=root
-spring.datasource.password=YOUR_PASSWORD
+## 📋 Booking Fields & Validation Rules
 
-spring.jpa.hibernate.ddl-auto=update
-spring.jpa.show-sql=true
-```
+| Field | Type / Input Control | Validation Rules |
+| --- | --- | --- |
+| **Booking ID** | Auto-increment Integer | Generated automatically by the server starting at `1`. |
+| **Customer Name** | Text Input | Required, max `100` characters, **letters and spaces only** (`/^[A-Za-z\s]+$/`). |
+| **Movie Name** | Select Dropdown | Required, must be selected from: `Inception`, `Interstellar`, `The Dark Knight`, `Dune`, `Oppenheimer`, `Avatar`, `Avengers Endgame`. |
+| **Show Date** | Date Picker | Required, must be a valid calendar date in `YYYY-MM-DD` format. |
+| **Show Time (IST)** | Select Dropdown | Required, Indian Standard Time (12-hour AM/PM): `09:30 AM IST`, `12:30 PM IST`, `03:30 PM IST`, `06:30 PM IST`, `09:30 PM IST`. |
+| **Seats Booked** | Number Input | Required, integer greater than or equal to `1`. |
+| **Ticket Price per Seat** | Select Dropdown | Required, selectable from `150`, `200`, `250`, `300`, `350`, `400`, `450`, `500`. |
+| **Total Amount** | Read-only Output | Automatically calculated as `Seats Booked × Ticket Price per Seat` rounded to 2 decimal places. |
 
-6. Replace `YOUR_PASSWORD` with your MySQL password.
+---
 
-**Note:** Do not upload actual database passwords to GitHub.
+## 🚀 Getting Started
 
-## 🚀 How to Run the Project
+### Prerequisites
 
-**Prerequisites**
+- **Node.js** 22+
+- **npm**
 
-- JDK 17
-- Maven
-- MySQL Server
-- Spring Tool Suite (STS) or Eclipse IDE
-
-**Step 1: Clone the repository**
+### 1. Install Dependencies
 
 ```bash
-git clone https://github.com/ShashwathNaik/TheatreTicketBooking.git
+npm install
 ```
 
-**Step 2: Import the project**
+### 2. Environment Configuration
 
-- Open Spring Tool Suite.
-- Select File → Import.
-- Choose Existing Maven Projects.
-- Browse and select the downloaded project folder.
-- Click Finish.
+Review `.env.example` for supported environment variables:
 
-**Step 3: Configure the database**
+```env
+PORT=3000
+```
 
-Create the MySQL database and update the database credentials in `application.properties`.
+### 3. Run in Development Mode
 
-**Step 4: Run the application**
-
-Run the main Spring Boot application class or execute:
+Starts the Express + TypeScript server on port `3000`:
 
 ```bash
-mvn spring-boot:run
+npm run dev
 ```
-
-**Step 5: Open the application**
 
 Open your browser and visit:
 
 ```text
-http://localhost:8080
+http://localhost:3000
 ```
 
-## 🔗 API Endpoints
+### 4. Build, Lint, and Run Production Build
 
-Base URL: `/api/v1/theatre-bookings`
+```bash
+# Type-check without emitting files
+npm run lint
 
-| HTTP Method | Endpoint                                    | Description                 |
-| ----------- | ------------------------------------------- | --------------------------- |
-| POST        | `/api/v1/theatre-bookings`                  | Create a booking            |
-| GET         | `/api/v1/theatre-bookings`                  | View all bookings           |
-| GET         | `/api/v1/theatre-bookings/{id}`             | Get booking by ID           |
-| PUT         | `/api/v1/theatre-bookings/{id}`             | Update booking              |
-| DELETE      | `/api/v1/theatre-bookings/{id}`             | Cancel booking              |
-| GET         | `/api/v1/theatre-bookings/reports/date`     | Filter bookings by date     |
-| GET         | `/api/v1/theatre-bookings/reports/movie`    | Filter bookings by movie    |
-| GET         | `/api/v1/theatre-bookings/reports/customer` | Filter bookings by customer |
+# Compile TypeScript to dist/
+npm run build
 
-## 🌐 Live Demo
+# Run compiled server
+npm start
+```
 
-**Deployed Application:**
+---
 
-[https://theatreticketbooking-production.up.railway.app/](https://theatreticketbooking-production.up.railway.app/)
+## 🔗 REST API Reference
 
-**GitHub Repository:**
+**Base URL:** `/api/v1/theatre-bookings`
 
-[https://github.com/ShashwathNaik/TheatreTicketBooking](https://github.com/ShashwathNaik/TheatreTicketBooking)
+| HTTP Method | Endpoint | Description |
+| --- | --- | --- |
+| `POST` | `/api/v1/theatre-bookings` | Create a new booking (`201 Created`) |
+| `GET` | `/api/v1/theatre-bookings` | Retrieve all bookings (`200 OK`) |
+| `GET` | `/api/v1/theatre-bookings/:id` | Retrieve a single booking by ID (`200 OK` / `404 Not Found`) |
+| `PUT` | `/api/v1/theatre-bookings/:id` | Update an existing booking by ID (`200 OK` / `404 Not Found`) |
+| `DELETE` | `/api/v1/theatre-bookings/:id` | Cancel/delete a booking by ID (`204 No Content` / `404 Not Found`) |
+| `GET` | `/api/v1/theatre-bookings/reports/date?showDate=YYYY-MM-DD` | Filter bookings by show date |
+| `GET` | `/api/v1/theatre-bookings/reports/movie?movieName=...` | Filter bookings by movie name (case-insensitive) |
+| `GET` | `/api/v1/theatre-bookings/reports/customer?customerName=...` | Filter bookings by customer name (case-insensitive) |
 
-## 📸 Screenshots
+### Example Request (`POST /api/v1/theatre-bookings`)
 
-### 1. Add / Edit Booking
+```json
+{
+  "customerName": "Sneha",
+  "movieName": "Inception",
+  "showDate": "2026-12-10",
+  "showTime": "06:30 PM IST",
+  "seatsBooked": 4,
+  "unitPrice": 250
+}
+```
 
-<img width="905" height="397" alt="Screenshot 2026-12-03 140614" src="https://github.com/user-attachments/assets/4802f669-bd20-4e94-9c89-8777dfef23f4" />
+### Example Response (`201 Created`)
 
+```json
+{
+  "bookingId": 1,
+  "customerName": "Sneha",
+  "movieName": "Inception",
+  "showDate": "2026-12-10",
+  "showTime": "06:30 PM IST",
+  "seatsBooked": 4,
+  "unitPrice": 250,
+  "totalAmount": 1000
+}
+```
 
-### 2. Booking Records
+### Error Responses
 
-<img width="900" height="194" alt="Screenshot 2026-12-03 140314" src="https://github.com/user-attachments/assets/11fb0b4d-5d89-4ab3-acd0-4656f113b543" />
+- **`400 Bad Request`**: Returned when JSON is malformed or validation rules fail (e.g., non-alphabetic customer name, unselected dropdown, invalid date, or price outside the list):
+  ```json
+  {
+    "error": "customerName: Customer name must contain only letters and spaces"
+  }
+  ```
+- **`404 Not Found`**: Returned when requesting, updating, or deleting a non-existent booking ID:
+  ```json
+  {
+    "error": "Booking not found with id: 99"
+  }
+  ```
 
-
-### 3. Booking Reports
-
-<img width="878" height="152" alt="Screenshot 2026-12-03 140336" src="https://github.com/user-attachments/assets/ad8c295d-d250-4a33-8a5e-af01ef319f5c" />
-
-
-### 4. Booking Reports – Filtered Results
-<img width="868" height="283" alt="Screenshot 2026-12-03 141207" src="https://github.com/user-attachments/assets/4d56dcf7-7c65-4494-952a-c89a0f73f8a2" />
-
-
+---
 
 ## 👨‍💻 Author
 
-**Name:** SHASHWATH NAIK
-
-**USN:** 4AL24CS186
-
+**Name:** SHASHWATH NAIK  
+**USN:** 4AL24CS186  
 **GitHub:** [https://github.com/ShashwathNaik](https://github.com/ShashwathNaik)
 
 ---
 
-**Project:** Theatre Ticket Booking Management System
-
+**Project:** Theatre Ticket Booking Management System  
 **Developed as part of academic project work.**

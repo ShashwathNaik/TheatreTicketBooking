@@ -1,0 +1,5 @@
+{
+  "name": "Theatre Ticket Booking",
+  "description": "Manage theatre ticket bookings, update or cancel reservations, and generate booking reports by date, movie, or customer.",
+  "requestFramePermissions": []
+}
